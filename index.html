@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NaadAI - Noise to Raga</title>
+    <meta
+      name="description"
+      content="Transform real-time surrounding noise into soothing Indian classical inspired ragas."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-a"></div>
+    <div class="background-orb orb-b"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">AI-Powered Sound Wellness</p>
+        <h1>NaadAI</h1>
+        <p class="tagline">Turn surrounding noise into soothing Indian classical-inspired ragas in real time.</p>
+      </header>
+
+      <section class="panel controls-panel">
+        <div class="controls-grid">
+          <label class="control">
+            <span>Raga Mood</span>
+            <select id="ragaSelect" aria-label="Select raga mood">
+              <option value="yaman">Yaman (Evening Calm)</option>
+              <option value="bhairav">Bhairav (Dawn Serenity)</option>
+              <option value="kafi">Kafi (Gentle Earthy)</option>
+              <option value="bageshri">Bageshri (Late Night Soft)</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span>Tempo</span>
+            <input id="tempo" type="range" min="48" max="110" value="68" />
+            <small><output id="tempoOut">68</output> BPM</small>
+          </label>
+
+          <label class="control">
+            <span>Calmness</span>
+            <input id="calmness" type="range" min="0" max="100" value="72" />
+            <small><output id="calmnessOut">72</output>%</small>
+          </label>
+
+          <label class="control">
+            <span>Drone Warmth</span>
+            <input id="drone" type="range" min="0" max="100" value="55" />
+            <small><output id="droneOut">55</output>%</small>
+          </label>
+        </div>
+
+        <div class="buttons-row">
+          <button id="startBtn" class="btn btn-primary">Start Listening</button>
+          <button id="stopBtn" class="btn btn-secondary" disabled>Stop</button>
+        </div>
+
+        <p id="status" class="status">Ready. Tap start to allow microphone access.</p>
+      </section>
+
+      <section class="panel visual-panel" aria-live="polite">
+        <div class="meter-wrap">
+          <div class="meter-label">Ambient Energy</div>
+          <div class="meter-track">
+            <div id="meterFill" class="meter-fill"></div>
+          </div>
+        </div>
+        <div class="readouts">
+          <p><strong>Detected Mood:</strong> <span id="moodText">Calm</span></p>
+          <p><strong>Current Phrase:</strong> <span id="phraseText">-</span></p>
+          <p><strong>Now Playing:</strong> <span id="noteText">-</span></p>
+        </div>
+      </section>
+
+      <footer class="footnote">
+        Best with headphones and a quiet-to-moderate environment.
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
